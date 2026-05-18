@@ -1,0 +1,59 @@
+import React, { useState, useMemo } from 'react';
+import DynamicHero from '../../components/DynamicHero';
+import FilterBar from '../../components/FilterBar';
+import TemplateCard from '../../components/TemplateCard';
+import { templates, categories, technologies, priceOptions } from '../../assets/templateData';
+
+export default function BundleLayout() {
+  const [selectedCategory, setSelectedCategory] = useState('Bundles');
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const [selectedTech, setSelectedTech] = useState(technologies);
+  
+  const [selectedPrice, setSelectedPrice] = useState(['Pro']);
+
+  const filteredData = useMemo(() => {
+    return templates.filter(t => {
+
+      const categoryMatch = t.category === 'Bundles';
+      const techMatch = selectedTech.length === 0 || t.technologies.some(tech => selectedTech.includes(tech));
+      return categoryMatch && techMatch;
+    });
+  }, [selectedTech]);
+
+  return (
+    <div className="min-h-screen bg-white">
+      <style>{`.full-divider { width: 100%; height: 1px; background: #e5e7eb; margin: 1rem 0; }`}</style>
+
+      <DynamicHero 
+        title="Bootstrap Template Bundles" 
+        description="Our pro bundles combine our pro products into one powerful, time saving package of Bootstrap templates and themes!" 
+        bgColor="bg-[#dc3545]" 
+      />
+
+      <div className="max-w-6xl mx-auto">
+        <FilterBar 
+          selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory}
+          categoryOpen={categoryOpen} setCategoryOpen={setCategoryOpen}
+          categories={categories} technologies={technologies}
+          selectedTech={selectedTech} setSelectedTech={setSelectedTech}
+
+          priceOptions={priceOptions} selectedPrice={selectedPrice} setSelectedPrice={setSelectedPrice}
+          showTypeFilter={false}
+          showPriceFilter={false}
+        />
+
+        <main className="px-6 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {filteredData.length > 0 ? (
+              filteredData.map(t => <TemplateCard key={t.id} template={t} />)
+            ) : (
+              <div className="col-span-full text-center py-20 text-gray-500 italic">
+                No bundles matching these filters.
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
