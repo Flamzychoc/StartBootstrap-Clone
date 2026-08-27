@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ChevronRight, Menu, X } from 'lucide-react';
-import { navItems, dropdownMenus } from '../constants/navigation';
+import { navItems, dropdownMenus } from '../constants/Navigation';
 import DropdownMenu from './NavDropdownMenu'; 
 import Button from './ui/Button';
 import Badge from './ui/Badge';
